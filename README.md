@@ -32,7 +32,8 @@ vertical slice**, not a finished product:
 - ✅ Cover/screenshot download from libretro-thumbnails, downscaled and stored in PocketBase
 - ✅ End-user sign-in, favorites, and local-first cloud save-state/SRAM sync
 - ✅ Browser player via Nostalgist + Snes9x (save states, SRAM export/import,
-  CRT scanline shader, controller input via RetroArch)
+  CRT scanline shader, controller input via RetroArch, on-screen Super
+  Famicom pad on phones)
 - ✅ Bundled MIT-licensed demo ROM (**Gothicvania**) playable out of the box
 - ✅ PocketBase schema + generated migration for games, ROM variants, save
   states, SRAM, documents, favorites
@@ -44,7 +45,8 @@ vertical slice**, not a finished product:
 - [Hosting](./docs/hosting.md) — local setup, Docker, environment, production, backups
 - [Importing ROMs](./docs/importing.md) — admin flow, duplicates, catalog management
 - [Metadata and artwork](./docs/metadata.md) — sources, provenance, licensing
-- [Playing and controllers](./docs/controllers.md) — keyboard, gamepads, saves
+- [Playing and controllers](./docs/controllers.md) — keyboard, gamepads, touch
+  controls, saves
 
 ## Quick start
 

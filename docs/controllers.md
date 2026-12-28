@@ -30,6 +30,38 @@ then open the game. Gamepads are read through RetroArch's input layer
 `chrome://gamepad` (or the browser's equivalent) and reconnect it before
 launching.
 
+## Touch controls (phones)
+
+On a phone the player shows an on-screen Super Famicom pad between the picture
+and the transport bar: a D-pad on the left, the coloured **Y X B A** buttons
+on the right, and **L** / **R** shoulder buttons with **Select** / **Start**
+above them. The pad only appears on phones — touch-first screens whose smaller
+dimension is 600 px or less, in portrait or landscape — so desktops and
+tablets keep the keyboard and gamepad layout.
+
+- **D-pad**: each finger press engages the direction under your thumb. Roll
+  your thumb to change direction without lifting; a corner press gives a
+  diagonal. The centre of the pad is a dead zone.
+- **Face buttons**: hold to keep a button down. Slide a finger off a button to
+  release it, or across to the next one.
+- **Multi-touch**: every finger is tracked on its own, so you can hold a
+  direction while pressing a button.
+- Buttons are only sent while the game is playing. Pausing, switching apps or
+  leaving the player releases everything that was held, so a button can never
+  get stuck.
+- **Fullscreen** (Android, iPadOS): the pad overlays the corners of the video so
+  you can keep playing without leaving fullscreen. iPhone Safari does not
+  support element fullscreen, so the pad stays in the page there.
+- Touches on the pad never scroll or zoom the page.
+
+The pad presses the same buttons as the keyboard mapping above, using the
+live RetroArch binds, so a game reacts identically either way. Screen reader
+users can activate the labelled controls directly; with a keyboard attached,
+focus a control and hold Enter or Space.
+
+Screen readers and keyboards aside, there is no toggle to hide the pad on a
+phone — it is the only way to play there.
+
 ## Save states
 
 Save states are core-specific and slot-based:

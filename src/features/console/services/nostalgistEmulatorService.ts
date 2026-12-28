@@ -9,7 +9,13 @@ import {
   writeStoredCrtOverrides,
   type CrtOverrides,
 } from '../crt/params';
-import { SAVE_SLOTS, type EmulatorSettings, type RuntimeState, type SaveSlot } from '../types';
+import {
+  SAVE_SLOTS,
+  type EmulatorSettings,
+  type PadButton,
+  type RuntimeState,
+  type SaveSlot,
+} from '../types';
 
 const CORE = 'snes9x';
 
@@ -220,6 +226,25 @@ export class NostalgistEmulatorService implements EmulatorService {
 
   getCanvas(): HTMLCanvasElement | null {
     return this.canvas;
+  }
+
+  pressDown(button: PadButton): void {
+    // Nostalgist resolves `input_player1_<button>` in the live RetroArch
+    // config and calls the core's key handlers, so the pad follows the same
+    // binds as the keyboard. A touch must never take the player down.
+    try {
+      this.emulator?.pressDown(button);
+    } catch {
+      // The emulator may have exited under the finger.
+    }
+  }
+
+  pressUp(button: PadButton): void {
+    try {
+      this.emulator?.pressUp(button);
+    } catch {
+      // The emulator may have exited under the finger.
+    }
   }
 
   getRuntime(): RuntimeState {

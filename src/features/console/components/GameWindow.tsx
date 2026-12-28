@@ -3,7 +3,9 @@ import { cn } from '@/lib/cn';
 import { SAVE_SLOTS, type EmulatorSettings, type RuntimeState, type SaveSlot } from '../types';
 import type { SyncStatus } from '../services/syncStore';
 import { usePlayerScale } from '../hooks/usePlayerScale';
+import { usePhone } from '../hooks/usePhone';
 import { CrtControls } from './CrtControls';
+import { TouchControls } from './TouchControls';
 import type { CrtOverrides } from '../crt/params';
 
 interface GameWindowProps {
@@ -113,6 +115,10 @@ export function GameWindow({
   const crtButtonRef = useRef<HTMLButtonElement>(null);
 
   usePlayerScale(containerRef, stageRef, canvasRef, settings.crt);
+
+  // Phones get an on-screen pad; it has to live inside the element that goes
+  // fullscreen to stay visible there.
+  const isPhone = usePhone();
 
   useEffect(() => {
     const handler = () => setIsFullscreen(Boolean(document.fullscreenElement));
@@ -276,7 +282,11 @@ export function GameWindow({
             event.target.value = '';
           }}
         />
+
+        {isPhone && isFullscreen && <TouchControls variant="overlay" enabled={isPlaying} />}
       </div>
+
+      {isPhone && !isFullscreen && <TouchControls variant="inline" enabled={isPlaying} />}
 
       <div className="flex flex-col gap-3 border-t border-white/5 p-3">
         <div className="flex flex-wrap items-center gap-2">

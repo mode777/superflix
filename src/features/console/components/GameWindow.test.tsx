@@ -1,11 +1,28 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ComponentProps } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GameWindow } from './GameWindow';
 import { DEFAULT_CRT_OVERRIDES } from '../crt/params';
+import type { RuntimeState } from '../types';
 
-function renderWindow(overrides: Partial<ComponentProps<typeof GameWindow>> = {}) {
-  return render(
+function mockPhone(matches: boolean) {
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    media: query,
+    matches,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+}
+
+const runtimeWith = (status: RuntimeState['status']): RuntimeState => ({
+  status,
+  gameId: 'mario',
+  elapsedMs: 0,
+  error: null,
+});
+
+function windowElement(overrides: Partial<ComponentProps<typeof GameWindow>> = {}) {
+  return (
     <GameWindow
       canvasRef={{ current: null }}
       runtime={{ status: 'paused', gameId: 'mario', elapsedMs: 0, error: null }}
@@ -28,8 +45,12 @@ function renderWindow(overrides: Partial<ComponentProps<typeof GameWindow>> = {}
       onUploadSram={vi.fn()}
       onPickRom={vi.fn()}
       {...overrides}
-    />,
+    />
   );
+}
+
+function renderWindow(overrides: Partial<ComponentProps<typeof GameWindow>> = {}) {
+  return render(windowElement(overrides));
 }
 
 describe('GameWindow sync status', () => {
@@ -131,5 +152,60 @@ describe('GameWindow CRT controls', () => {
       expect(screen.queryByRole('group', { name: 'CRT settings' })).not.toBeInTheDocument(),
     );
     expect(trigger).toHaveFocus();
+  });
+});
+
+describe('GameWindow touch controls', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('renders no pad on desktops and tablets', () => {
+    mockPhone(false);
+    renderWindow();
+    expect(screen.queryByTestId('touch-pad')).not.toBeInTheDocument();
+  });
+
+  it('places the pad between the picture and the transport bar on phones', () => {
+    mockPhone(true);
+    renderWindow();
+
+    const pad = screen.getByTestId('touch-pad');
+    expect(screen.getByTestId('player-surface')).not.toContainElement(pad);
+    expect(screen.getByTestId('player-canvas').closest('.glass-panel')).toContainElement(pad);
+    expect(pad.previousElementSibling).toBe(screen.getByTestId('player-surface'));
+    expect(screen.getByRole('group', { name: 'D-pad' })).toBeInTheDocument();
+  });
+
+  it('sends input only while playing', () => {
+    mockPhone(true);
+    const view = renderWindow();
+    expect(screen.getByTestId('touch-pad')).toHaveClass('opacity-50');
+    expect(screen.getByTestId('pad-a')).toHaveAttribute('aria-disabled', 'true');
+
+    view.rerender(windowElement({ runtime: runtimeWith('playing') }));
+
+    expect(screen.getByTestId('touch-pad')).not.toHaveClass('opacity-50');
+    expect(screen.getByTestId('pad-a')).not.toHaveAttribute('aria-disabled');
+  });
+
+  it('moves the pad inside the fullscreen surface', () => {
+    mockPhone(true);
+    renderWindow();
+    const surface = screen.getByTestId('player-surface');
+    expect(surface).not.toContainElement(screen.getByTestId('touch-pad'));
+
+    Object.defineProperty(document, 'fullscreenElement', {
+      configurable: true,
+      get: () => surface,
+    });
+    fireEvent(document, new Event('fullscreenchange'));
+
+    const pad = screen.getByTestId('touch-pad');
+    expect(surface).toContainElement(pad);
+    expect(pad).toHaveClass('pointer-events-none');
+    expect(pad).toHaveClass('absolute');
+    expect(document.querySelectorAll('[data-testid="touch-pad"]')).toHaveLength(1);
   });
 });

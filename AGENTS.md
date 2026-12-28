@@ -72,6 +72,12 @@ never imports Nostalgist directly.
   single-pass RetroArch GLSL shader, not a CSS overlay. Scanlines are drawn one
   per emulated source line, so the pattern does not follow the display
   density.
+- The on-screen pad (`TouchControls`, phones only via `usePhone`) goes through
+  `pressDown`/`pressUp` on the service, which call Nostalgist's programmatic
+  button API. It reads the live RetroArch binds, so the pad always matches the
+  keyboard mapping; never dispatch synthetic key events or fake a gamepad.
+  Every press must be paired with a release; the component releases on pause,
+  unmount, blur and visibility change.
 
 ### ROM identity
 

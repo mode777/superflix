@@ -51,6 +51,8 @@ test.describe.serial('player', () => {
     await expect(page).toHaveURL(/#\/play\/gothicvania/);
 
     await expect(page.getByTestId('player-canvas')).toBeVisible();
+    // The on-screen pad is for phones only (see touch-controls.spec.ts).
+    await expect(page.getByTestId('touch-pad')).toHaveCount(0);
 
     await page.getByRole('button', { name: 'Play', exact: true }).click();
     await expect(page.getByTestId('runtime-status')).toHaveText(/live|playing/i, {
