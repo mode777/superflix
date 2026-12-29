@@ -22,12 +22,12 @@
 ## 5. Documentation and e2e
 
 - [x] 5.1 Add a "Touch controls" section to `docs/controllers.md`, mention touch in the README feature list, and note the pad in the `AGENTS.md` emulator boundary; verify `npm run icons:check` still passes with the rotated `chevron_right` glyph
-- [ ] 5.2 Add `e2e/touch-controls.spec.ts` on a phone device profile that plays the demo, asserts the pad is visible, holds D-pad and face controls with real touch events and asserts the pressed state and that the page does not scroll; extend `e2e/player.spec.ts` to assert no pad on desktop; verify the e2e job passes on CI
+- [x] 5.2 Add `e2e/touch-controls.spec.ts` on a phone device profile that plays the demo, asserts the pad is visible, holds D-pad and face controls with real touch events and asserts the pressed state and that the page does not scroll; extend `e2e/player.spec.ts` to assert no pad on desktop; verify the e2e job passes on CI
 
 ## 6. Release
 
 - [x] 6.1 Bump `package.json` and `package-lock.json` to 0.10.0 and verify `npm run typecheck`, `npm run lint`, `npm run test` and `npm run build` pass
-- [ ] 6.2 Commit, push `main`, wait for the CI workflow to be green, push the `v0.10.0` tag, and verify the release workflow publishes the image and the live site serves the new build
+- [x] 6.2 Commit, push `main`, wait for the CI workflow to be green, push the `v0.10.0` tag, and verify the release workflow publishes the image and the live site serves the new build
 
 ## Workflow follow-up
 
